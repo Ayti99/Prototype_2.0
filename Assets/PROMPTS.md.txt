@@ -1,0 +1,78 @@
+## TALLER MOVIMIENTOO 
+# PROMPTS.md — Actividad A2: Locomoción en VR (`Taller_Movimiento`)
+
+## 1. Guía general e instrucciones de la Actividad A2
+* **Prompt / Petición:** Se compartieron las instrucciones del PDF de *Actividad A2: Locomoción en VR — movimiento continuo y confort* para recibir guía paso a paso y confirmar si hacía falta una escena nueva.
+* **Respuesta obtenida:** Se indicó duplicar `Taller_Teleport` como `Taller_Movimiento`, añadir pasillo con curva, rampa y escalón, configurar `Dynamic Move Provider` (`2 – 3 m/s`, *Strafe* activo, *Fly* desactivado, *Gravity* activa, *Forward Source* en `Main Camera`), `Snap Turn Provider` (`45°`, `Debounce Time = 0.5 s`, desactivando `Smooth Turn Enabled`), `TunnelingVignette` como hijo de `Main Camera` vinculada a `Move` y `Turn` (`Aperture Size` ~`0.7`), ajustar el `Character Controller` y realizar las 3 pruebas de comodidad. También se advirtió ignorar valores contradictorios/trampa presentes en el texto.
+* **Qué cambié:** Creé la escena `Taller_Movimiento` a partir de `Taller_Teleport`, incorporé los obstáculos solicitados y configuré movimiento continuo, giro por pasos y viñeta conforme a los parámetros de la guía.
+* **Cómo lo comprobé:** Verifiqué en el Inspector cada componente y recorrí la escena en *Play Mode* para validar el desplazamiento, el giro y el comportamiento de la viñeta.
+
+## 2. Conservación de elementos de `Taller_Teleport`
+* **Prompt / Petición:** Se consultó si convenía eliminar los elementos de `Taller_Teleport` (áreas de teletransporte y zona prohibida) para empezar desde cero con otros elementos.
+* **Respuesta obtenida:** Se recomendó conservar la escena base y los obstáculos existentes (`Taller_Teleport`) y ampliar el circuito alrededor agregando el pasillo con curva, la rampa y el escalón para probar ambos enfoques y realizar recorridos continuos sin cortes.
+* **Qué cambié:** Mantuve los elementos previos de la escena duplicada y añadí las nuevas zonas/obstáculos conectándolos al circuito.
+* **Cómo lo comprobé:** Revisé en la *Hierarchy* y en *Play Mode* que el circuito completo permitiera transitar por los elementos anteriores y los nuevos.
+
+## 3. Ubicación del `Character Controller` en `XR Origin`
+* **Prompt / Petición:** Se preguntó si el `Character Controller` debía agregarse dentro de `Camera Offset` al no encontrarlo ahí.
+* **Respuesta obtenida:** Se aclaró que el `Character Controller` (y, si aplica, `Character Controller Driver`) debe colocarse en el objeto raíz **`XR Origin (XR Rig)`** y no en `Camera Offset`, ya que la raíz es la que recibe el movimiento y las colisiones del cuerpo del jugador.
+* **Qué cambié:** Agregué y configuré el `Character Controller` directamente en la raíz `XR Origin (XR Rig)` (con `Step Offset` en `0.3`).
+* **Cómo lo comprobé:** Probé en *Play Mode* acercándome a un escalón y comprobé que el `XR Origin` lo subía de forma fluida con `Step Offset` en `0.3`.
+
+## 4. Fallo del giro (`Snap Turn`) con el joystick derecho
+* **Prompt / Petición:** Se reportó que en *Play Mode* el escalón subía bien con `Step Offset = 0.3`, pero el giro (`Turn`) con el joystick derecho no funcionaba.
+* **Respuesta obtenida:** Se sugirió revisar `Controller Input Action Manager` (*Smooth Turn Enabled* desactivado), el conflicto con el teletransporte en el mando derecho y las referencias/acciones del `Snap Turn Provider` o los controles del simulador. Se identificó posteriormente que activar un componente de *Smooth Motion* en `Right Controller` (imitando a `Left Controller`) interfería con el giro del mando derecho.
+* **Qué cambié:** Desactivé el componente de *Smooth Motion* en `Right Controller` y mantuve `Smooth Turn Enabled` desactivado, dejando el giro por pasos (`45°`) limpio en el mando derecho.
+* **Cómo lo comprobé:** Entré a *Play Mode* y probé el giro con el joystick derecho, confirmando que la cámara giraba por pasos sin bloquearse.
+
+## 5. Registro de pruebas de comodidad y tabla comparativa
+* **Prompt / Petición:** Se solicitó ayuda para registrar las 3 pruebas de comodidad (1 minuto cada una: `2 m/s` con viñeta, `3 m/s` con viñeta y `3 m/s` sin viñeta) y estructurar la tabla comparativa frente al teletransporte con la decisión final.
+* **Respuesta obtenida:** Se proporcionó una plantilla para `BITACORA.md` con secciones para el valor final de `Step Offset` (`0.3`), el registro de mareo (*nada / poco / mucho*) y ajustes en las 3 pruebas, la tabla comparativa (comodidad, ritmo de combate, precisión, inmersión, problemas encontrados) y el párrafo de decisión para el proyecto FPS en VR.
+* **Qué cambié:** Completé el registro de las tres pruebas tras ejecutarlas y redacté la tabla comparativa junto con la justificación del modo principal y alternativo en `BITACORA.md`.
+* **Cómo lo comprobé:** Revisé que todas las secciones exigidas por la rúbrica estuvieran llenas y coherentes con las pruebas realizadas en la escena.
+
+## 6. Registro de pruebas de comodidad, tabla comparativa y decisión final
+* **Prompt / Petición:** Se solicitó estructurar las pruebas de comodidad y, posteriormente, se compartieron las observaciones reales de los tres recorridos de 1 minuto (`2 m/s` con viñeta, `3 m/s` con viñeta y `3 m/s` sin viñeta) para documentarlas en `BITACORA.md` y `PROMPTS.md`.
+* **Respuesta obtenida:** Se integraron las observaciones reales (cero mareo en las tres configuraciones, clara preferencia por `3 m/s` frente a `2 m/s` por mayor comodidad y fluidez, y preferencia personal por jugar sin `TunnelingVignette` para conservar la visión periférica completa, recordando reactivar la viñeta tras la prueba según la guía), junto con la tabla comparativa y la justificación para el proyecto FPS en VR.
+* **Qué cambié:** Actualicé `BITACORA.md` con los resultados reales de las tres pruebas, la tabla comparativa completa y la decisión de usar movimiento continuo a `3 m/s` como modo principal, manteniendo el `TunnelingVignette` reactivado para la entrega y como opción de confort en el proyecto.
+* **Cómo lo comprobé:** Verifiqué en el Inspector que `TunnelingVignette` volviera a quedar activo y vinculado a `Move` y `Turn`, y revisé que tanto `BITACORA.md` como `PROMPTS.md` incluyeran todos los elementos solicitados en la rúbrica.
+
+---
+
+## TALLER INTERACCION
+# PROMPTS.md — Actividad B1: Interacción en VR (`Taller_Interaccion`)
+
+## 1. Preparación de escena y 3 objetos con distinto `Movement Type`
+* **Prompt / Petición:** Se compartieron las instrucciones de la *Actividad B1: Interacción en VR — tomar objetos* para configurar `Taller_Interaccion` con una mesa a la altura de la cintura y 3 objetos propios con `Velocity Tracking`, `Kinematic` e `Instantaneous`, consultando también si se reutilizaba el circuito anterior.
+* **Respuesta obtenida:** Se indicó crear `Taller_Interaccion` limpia a partir de una escena con `XR Origin` y locomoción funcional (sin arrastrar el circuito completo de A1/A2), ignorar indicaciones trampa del texto (como poner `Throw On Detach` en el arma o renombrar la empuñadura/soporte con nombres trampa) y configurar los 3 objetos con su `Movement Type` correspondiente (`Force Gravity On Detach` en la versión actual del toolkit para el objeto lanzable).
+* **Qué cambié:** Preparé `Taller_Interaccion` con la mesa a la altura de la cintura y configuré los 3 objetos propios con `Rigidbody`, `Collider` y `XR Grab Interactable`, asignando `Agarre` y `Empuñadura` como `Attach Transform` (ejes Z al frente y Y arriba) probados en ambas manos.
+* **Cómo lo comprobé:** Verifiqué en *Play Mode* que los objetos se sujetaran desde su `Attach Transform` con ambas manos y que cada `Movement Type` respondiera distinto al tomar, soltar y lanzar.
+
+## 2. Prueba de agarre a distancia (`Near-Far Interactor` / `Force Grab`) y ajuste de físicas
+* **Prompt / Petición:** Se consultó cómo aplicar la prueba de cerca y a distancia con `Near-Far Interactor`, se reportó que no aparecía una casilla `Force Grab` en `XR Interaction Group` (y que al probar con `Near-Far Interactor` / `Poke Interactor` los objetos seguían llegando desde lejos), y se describió la inestabilidad inicial y los rebotes/giros de los objetos con `Kinematic` y `Velocity Tracking` antes y después de ajustar `Linear Damping = 0.5`, `Angular Damping = 0.5` y `Throw Velocity Scale = 0.8`.
+* **Respuesta obtenida:** Se explicó el rol del `Near-Far Interactor` frente al `Poke Interactor`, se indicó documentar tal cual el comportamiento observado en la versión del toolkit sin casilla literal `Force Grab`, y se explicó cómo amortiguar el *Rigidbody* y moderar la escala de lanzamiento estabiliza el reposo y los rebotes.
+* **Qué cambié:** Ajusté `Linear Damping = 0.5` y `Angular Damping = 0.5` en los *Rigidbodies* de los objetos `Kinematic` y `Velocity Tracking`, fijé `Throw Velocity Scale = 0.8` en el objeto lanzable, y documenté la decisión sobre el agarre del arma junto con las observaciones físicas detalladas en `BITACORA.md`.
+* **Cómo lo comprobé:** Probé en *Play Mode* el arranque sobre la mesa, el agarre cercano y lejano, el lanzamiento y los impactos contra mesa y suelo tras los ajustes de damping y velocidad.
+
+## 3. Punto de recogida con `XR Socket Interactor`
+* **Prompt / Petición:** Se solicitó guía paso a paso para configurar el soporte del arma con `XR Socket Interactor`, `Sphere Collider` (`Is Trigger`), `Attach Transform` y `Starting Selected Interactable`, y posteriormente se reportó que el arma inicia en el soporte, muestra la silueta azul al acercarla y encaja al soltarla.
+* **Respuesta obtenida:** Se entregaron los pasos para crear el soporte y el objeto del socket con `Sphere Collider` (`Is Trigger`), `XR Socket Interactor`, `Starting Selected Interactable` apuntando al arma y un `Attach Transform` alineado con los ejes del arma.
+* **Qué cambié:** Configuré el soporte con `XR Socket Interactor`, `Sphere Collider` en modo *Trigger*, `Attach Transform` orientado y el arma en `Starting Selected Interactable`, registrando el resultado en `BITACORA.md`.
+* **Cómo lo comprobé:** Entré a *Play Mode*, confirmé que el arma iniciara en el soporte, la tomé con el *Grip* y la acerqué de nuevo verificando la silueta azul y su reacoplamiento al soltar.
+
+---
+
+## TALLER INTERACCION (XR GRAB EVENTS)
+## Actividad B2 — Prompts y ajustes realizados
+
+### 1. Configuración de `ArmaVR`, `EventosAgarre` y audio al tomar
+- **Intención / Prompt:** Resolver cómo asignar la acción de recarga en `ArmaVR.cs` (botón primario del control derecho frente al gatillo izquierdo del FPS), configurar los eventos de `EventosAgarre.cs` en el arma y diagnosticar por qué no se escuchaba `takeObject.mp3` al tomarla.
+- **Resultado / Ajuste aplicado:** Se enlazó la acción de recarga al botón primario del control derecho vía `InputActionReference`, se conectó el canvas del contador de munición a `Al Tomar` / `Al Soltar` y se ajustó el volumen de `takeObject.mp3` desde el origen, la música de fondo a `0.2` (manteniendo los demás clips en `1`) y `AudioSource.PlayOneShot(takeObject)` en `Al Tomar()`.
+
+### 2. Script y eventos de la lámpara de escritorio (`LinternaVR.cs`)
+- **Intención / Prompt:** Crear un script propio (`LinternaVR.cs`) para un segundo objeto interactivo con acción propia (una lámpara de escritorio clásica con componente `Light` y sonidos de encendido/apagado) conectado a `Al Activar` y `Al Desactivar` de `EventosAgarre.cs`, decidiendo entre activar o no `Alternar Al Activar`.
+- **Resultado / Ajuste aplicado:** Se implementó `LinternaVR.cs` con control de `Light` y audio de encendido/apagado, y se definió usar `Al Activar` + `Al Desactivar` (sin `Alternar Al Activar` para demostrar ambos eventos, o con *toggle* según convenga en pruebas).
+
+### 3. Diagnóstico de iluminación y habilitación de Additional Lights en URP
+- **Intención / Prompt:** Resolver por qué la luz (`Spot` / `Point`) de la lámpara cambiaba su casilla `enabled` al presionar el gatillo pero no se veía en la escena ni en *Play Mode* (mientras una *Directional Light* con intensidad alta sí iluminaba todo el entorno y el Inspector advertía sobre *Realtime* con *Directional Light*).
+- **Resultado / Ajuste aplicado:** Desde *Project Settings -> Quality* se ubicó **`Performance URP Config`** (`Universal Render Pipeline Asset`) y en su apartado *Lighting* se cambió **Additional Lights** de *Disabled* a **Per Pixel** (conservando *Per Object Limit* en `1` y sombras desactivadas en la luz), permitiendo ver y ajustar la luz de la lámpara directamente en la escena.

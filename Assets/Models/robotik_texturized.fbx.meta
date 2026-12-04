@@ -1,0 +1,284 @@
+fileFormatVersion: 2
+guid: 4044d72e9b8bb0d4a9f3ecd467c84650
+ModelImporter:
+  serializedVersion: 24501
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Cables
+    second: {fileID: 2100000, guid: 58e5f3ee6abe6314f8fd634856f05c70, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Handlers_metal
+    second: {fileID: 2100000, guid: 7673a0cce877c474ea4709ab933bf25f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Hidraulic_tubes
+    second: {fileID: 2100000, guid: 1e939af87bb02ae44ac0b71aab9e1ef1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Metal_parts
+    second: {fileID: 2100000, guid: 48755422934901e4d95331d2323fcd49, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Sccreen
+    second: {fileID: 2100000, guid: 8aea2d564cdd2044c936622549b167f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Structure_metal
+    second: {fileID: 2100000, guid: a1eaa3d94e7937f45bf5c0c9b93a824d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: aiStandardSurface1
+    second: {fileID: 2100000, guid: 1015dbb50fcad6b4892686fd7217b516, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_bottom
+    second: {fileID: 2100000, guid: 20850d8bb6f26954d9357c69906b3bcd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: metal_part_bottom
+    second: {fileID: 2100000, guid: 50b1a7f1693b57d4db69728fe3cca12f, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_Hidraulic_tubes_BaseColor.1001
+    second: {fileID: 2800000, guid: 6bcefef391b78894ab823024d78654de, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_Hidraulic_tubes_Metalness.1001
+    second: {fileID: 2800000, guid: b36bf9a3257c5634e80e777dee83bd5a, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_Hidraulic_tubes_Roughness.1001
+    second: {fileID: 2800000, guid: 6b7b41447d58cb44bbcadf9297cb7a89, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_metal_bottom_BaseColor.1001
+    second: {fileID: 2800000, guid: 0b081b725a0d6ea40949511d1507e758, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_metal_bottom_Metalness.1001
+    second: {fileID: 2800000, guid: 88e9175a1ecbe6c419b8e7e026c9c576, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_metal_bottom_Roughness.1001
+    second: {fileID: 2800000, guid: ad69653c1b798ca49b39c3b110baa9d4, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_metal_part_bottom_BaseColor.1001
+    second: {fileID: 2800000, guid: c2dbfab492c42ad4a9f76e061ab9ed5f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_metal_part_bottom_Metalness.1001
+    second: {fileID: 2800000, guid: b5a6ccec90a80c84f9fefabcc0d116c6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_bottom_2_metal_part_bottom_Roughness.1001
+    second: {fileID: 2800000, guid: cfccb13c7eb73544aacb668ad1634201, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Cables_BaseColor.1001
+    second: {fileID: 2800000, guid: 19f9697b9c9ef63439a5d22faf936c8c, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Cables_Metalness.1001
+    second: {fileID: 2800000, guid: 6d56038dc78b58c4191e6cd6bd9a0ce6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Cables_Roughness.1001
+    second: {fileID: 2800000, guid: 95c030d8e97942b418c6140994ba022e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Handlers_metal_BaseColor.1001
+    second: {fileID: 2800000, guid: 5990fb5c69e466847a04ec408cd401e3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Handlers_metal_Metalness.1001
+    second: {fileID: 2800000, guid: de0de4668b9ea7e418c839b77b9304fd, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Handlers_metal_Roughness.1001
+    second: {fileID: 2800000, guid: 6229c8ebb02e4b344adc8e4a53d04a02, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Metal_parts_BaseColor.1001
+    second: {fileID: 2800000, guid: 87292bbcb75f6d14db142327c8f589a1, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Metal_parts_Metalness.1001
+    second: {fileID: 2800000, guid: 0f3c8d6458e888449963fce133980182, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Metal_parts_Roughness.1001
+    second: {fileID: 2800000, guid: 801d86fe262f39e429dd61f775d0ca9f, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Sccreen_BaseColor.1001
+    second: {fileID: 2800000, guid: 2d959b34441558e43ab77d846e754f42, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Sccreen_Emissive.1001
+    second: {fileID: 2800000, guid: 1e42e18db015ce9499a64907ff8cd6cd, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Sccreen_Metalness.1001
+    second: {fileID: 2800000, guid: 60c4914926638b040bf8bf59891a49a7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Sccreen_Roughness.1001
+    second: {fileID: 2800000, guid: f8b36d952f13f2b4d9626bcaa25c2791, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Structure_metal_BaseColor.1001
+    second: {fileID: 2800000, guid: 3789c56d41a21254996de2b59d48aba3, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Structure_metal_Metalness.1001
+    second: {fileID: 2800000, guid: b41751b5678937748a7e4d5b70117fb6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: robotik_enemy_top1_Structure_metal_Roughness.1001
+    second: {fileID: 2800000, guid: 58234e2caa8fc824f8d66b5c89868ff4, type: 3}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

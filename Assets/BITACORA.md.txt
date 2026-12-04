@@ -1,0 +1,217 @@
+## TALLER TELEPORT
+## Boceto del Circuito — Taller_Teleport
+
+### Esquema de posiciones (vista superior aproximada)
+```text
++-------------------------------------------------------------------+
+|  [Pared Alta]  (X: -8 a 8, Z: 10, Alto: 6m) -> Sin Teleport Area  |
+|  ===============================================================  |
+|                                                                   |
+|   [Plat. 1 - Baja]        [Spawn XR Origin]      [Plat. 2 - Med] |
+|   (Anchor 1, h=0.5m)       (0, 0, -6)            (Anchor 2, h=1.0m)|
+|   Mira hacia: Centro                            Mira hacia: Pared |
+|                                                                   |
+|        ~~~ [Zona Prohibida: Agua/Lava] ~~~                        |
+|        (X: -4 a 2, Z: 0 a 4, sin Teleport Area)                   |
+|                                                                   |
+|                        [Plat. 3 - Alta]                           |
+|                        (Anchor 3, h=1.6m)                         |
+|                        Mira hacia: Zona prohibida                 |
+|                                                                   |
+|              Piso Principal Amplio (Teleport Area)                |
++-------------------------------------------------------------------+
+
+* **Zona prohibida (agua):** Se representó la zona restringida mediante un plano/cubo azul de bajo costo visual sin `Teleportation Area` ni capa `Teleport`, verificando que funcione como área no válida para teletransporte sin añadir complejidad innecesaria fuera de lo solicitado en la rúbrica.
+
+## Avance en Taller_Teleport — Validación de arco azul y ajuste de altura
+
+* **Ajuste de referencia en controladores:** Se asignó el `XR Interaction Manager` de la escena en `Right Controller` y `Left Controller` (en los componentes `XR Interaction Group`) como medida preventiva de referencia.
+* **Prueba hacia el piso (`Teleportation Area`):** Al apuntar directamente hacia el área de teletransporte en el suelo, el arco cambió de rojo a azul y, al soltar el joystick derecho, el `XR Origin` se teletransportó correctamente hacia la zona designada.
+* **Problema detectado en Plataforma 1:** Inicialmente no se lograba llegar a la Plataforma 1 porque su altura/escala (`Scale Y = 1`) impedía que se viera o alcanzara adecuadamente el área/superficie de teletransporte.
+* **Solución aplicada:** Se modificó la escala en `Y` de la Plataforma 1 a `0.5`, volviéndose visible/alcanzable, cambiando el arco a azul y permitiendo el teletransporte al soltar el joystick derecho.
+* **Observación / Pendiente:** No se tiene certeza de si asignar el `XR Interaction Manager` en los grupos influyó directamente o si la causa principal fue la altura/visibilidad de la plataforma; se continuará ajustando la altura de las demás plataformas a distintas alturas y verificando la orientación de cada ancla.
+
+### Ajuste de `Velocity` a `20` para alcanzar la Plataforma 2
+
+* **Ubicación:** Hijo de `Right Controller` dentro de `XR Origin`, en `XR Ray Interactor` > `Raycast Configuration` > `Velocity`.
+* **Ajuste realizado:** Se aumentó `Velocity` a `20` para extender el alcance del arco de teletransporte hacia la Plataforma 2 sin necesidad de acercar la plataforma ni perder el reto del recorrido.
+* **Resultado:** El arco logró alcanzar la Plataforma 2 y permitió la selección/teletransporte; queda pendiente probar el mismo alcance con la Plataforma 3.
+
+### Reajuste de `Velocity` a `30` para circuito completo y verificación de zona prohibida
+
+* **Problema detectado:** Con `Velocity = 20` era posible avanzar hacia Plataforma 2 y Plataforma 3, pero al intentar regresar desde Plataforma 3 hacia Plataforma 1 el alcance resultaba insuficiente para completar el bucle del circuito.
+* **Solución aplicada:** Se incrementó `Velocity` a `30` en `XR Ray Interactor > Raycast Configuration`, habilitando el trayecto de regreso de Plataforma 3 a Plataforma 1 y permitiendo recorrer las tres plataformas en bucle.
+* **Observación sobre colores del rayo y zona prohibida:** Se verificó el comportamiento visual del arco (inválido/no activo frente a destino válido) y se revisó la zona prohibida (agua) para asegurar que no funcione como destino válido de teletransporte y que la capa `Teleport` permanezca restringida a los destinos permitidos.
+
+---
+
+## TALLER MOVIMIENTO
+## Actividad A2: Locomoción en VR — Movimiento continuo y confort (`Taller_Movimiento`)
+
+### 1. Ajuste de colisiones (`Character Controller`)
+* **Elementos probados:** Pared (frena el avance sin atravesarse), rampa (descenso continuo con `Use Gravity` activado) y escalón.
+* **Valor final de `Step Offset`:** `0.3` (permitió subir los escalones de forma fluida sin quedarse atorado ni perder estabilidad).
+
+---
+
+### 2. Pruebas de comodidad (1 minuto por configuración)
+
+* **Prueba 1 — `Move Speed = 2 m/s` con viñeta de confort (`TunnelingVignette`):**
+  * **Nivel de mareo:** `[nada / poco / mucho]`
+  * **Observaciones y ajustes:** `[Ej. El desplazamiento se sintió estable y controlado; la viñeta con Aperture Size ~0.7 suavizó bien la visión periférica al caminar y al girar 45° en la curva del pasillo.]`
+
+* **Prueba 2 — `Move Speed = 3 m/s` con viñeta de confort (`TunnelingVignette`):**
+  * **Nivel de mareo:** `[nada / poco / mucho]`
+  * **Observaciones y ajustes:** `[Ej. El ritmo se siente más cercano a un FPS; al aumentar la velocidad se percibió un ligero aumento en el flujo óptico, pero la viñeta activa en Move y Turn ayudó a mantener la comodidad.]`
+
+* **Prueba 3 — `Move Speed = 3 m/s` sin viñeta de confort (solo comparativa):**
+  * **Nivel de mareo:** `[nada / poco / mucho]`
+  * **Observaciones y ajustes:** `[Ej. Sin el recorte periférico de la viñeta se nota mayor incomodidad o desorientación en giros y cambios rápidos de dirección; tras finalizar el minuto de prueba se volvió a activar TunnelingVignette.]`
+
+---
+
+### 3. Comparación: Teletransporte vs. Movimiento continuo
+
+| Aspecto | Teletransporte | Movimiento continuo |
+| :--- | :--- | :--- |
+| **Comodidad (mareo)** | `[Ej. Prácticamente nulo; al ser saltos instantáneos no genera conflicto visual-vestibular.]` | `[Ej. Cómodo si se mantiene entre 2–3 m/s con giro por pasos de 45° y viñeta de confort activa; sin viñeta aumenta el mareo.]` |
+| **Ritmo del combate** | `[Ej. Más pausado y táctico; corta la fluidez entre disparos y desplazamientos.]` | `[Ej. Dinámico y fluido; permite moverse lateralmente (strafe) y reaccionar como en un FPS tradicional.]` |
+| **Precisión para llegar a un punto** | `[Ej. Alta en puntos exactos mediante Anchors y arco visual, aunque limitado por distancia/obstáculos.]` | `[Ej. Muy buena para ajustes cortos, cobertura detrás de muros y navegación continua por pasillos o rampas.]` |
+| **Inmersión** | `[Ej. Media; el salto rompe ligeramente la sensación de caminar físicamente por el espacio.]` | `[Ej. Alta; recorrer el escenario paso a paso, subir escalones y bajar rampas se siente más natural.]` |
+| **Problemas encontrados** | `[Ej. El arco no alcanzaba plataformas altas o lejanas hasta ajustar altura/escala y subir Velocity a 30.]` | `[Ej. Conflicto inicial con Smooth Motion en Right Controller que bloqueaba el Snap Turn, solucionado desactivándolo en esa mano.]` |
+
+### Decisión para el proyecto FPS en VR
+`[Escribe aquí tu decisión personal. Ejemplo: Para el proyecto principal se utilizará el **movimiento continuo** (configurado entre 2 y 3 m/s, con giro por pasos de 45° y viñeta de confort activa en Move y Turn) como modo principal de locomoción, ya que conserva el ritmo dinámico, el desplazamiento lateral (strafe) y la inmersión propios de un juego de disparos en primera persona. Sin embargo, se mantendrá el **teletransporte** como opción alternativa de accesibilidad o confort en el menú/configuración para jugadores sensibles al movimiento continuo o para desplazamientos puntuales en zonas específicas.]`
+
+### 2. Pruebas de comodidad (1 minuto por configuración)
+
+* **Prueba 1 — `Move Speed = 2 m/s` con viñeta de confort (`TunnelingVignette`):**
+  * **Nivel de mareo:** Nada.
+  * **Observaciones y ajustes:** El desplazamiento resultó cómodo y estable para iniciar la prueba; ni la velocidad ni la viñeta resultaron molestas, aunque la velocidad se percibe moderada a la espera de compararla con un ritmo más rápido.
+
+* **Prueba 2 — `Move Speed = 3 m/s` con viñeta de confort (`TunnelingVignette`):**
+  * **Nivel de mareo:** Nada.
+  * **Observaciones y ajustes:** Se notó un cambio radical y positivo al aumentar la velocidad a `3 m/s`; el desplazamiento se sintió mucho más cómodo, ágil y natural, mientras que la viñeta siguió sin resultar molesta durante el recorrido y los giros.
+
+* **Prueba 3 — `Move Speed = 3 m/s` sin viñeta de confort (solo comparativa):**
+  * **Nivel de mareo:** Nada.
+  * **Observaciones y ajustes:** Quitar por completo el `TunnelingVignette` marcó una diferencia muy notable: se recuperó toda la visión periférica (con la viñeta se percibía cierta limitación visual en los bordes). En lo personal, la combinación de `3 m/s` sin viñeta resultó la más agradable por amplitud visual y fluidez; tras completar el minuto de prueba, se volvió a activar `TunnelingVignette` conforme a lo solicitado en la guía.
+
+---
+
+### 3. Comparación: Teletransporte vs. Movimiento continuo
+
+| Aspecto | Teletransporte | Movimiento continuo |
+| :--- | :--- | :--- |
+| **Comodidad (mareo)** | Nulo (`nada`); el desplazamiento instantáneo no genera incomodidad visual. | Nulo (`nada`) en las tres pruebas; el ajuste a `3 m/s` con giro por pasos de `45°` resultó totalmente cómodo. |
+| **Ritmo del combate** | Pausado y fragmentado; interrumpe el flujo continuo entre apuntar, cubrirse y desplazarse. | Ágil y fluido; a `3 m/s` con *strafe* activo conserva el ritmo dinámico propio de un FPS. |
+| **Precisión para llegar a un punto** | Alta en destinos específicos marcados con `Anchors` o áreas válidas, pero dependiente del alcance del arco. | Muy precisa para ajustes cortos de posición, cobertura detrás de muros y avance continuo por pasillos, rampas y escalones. |
+| **Inmersión** | Media; los saltos instantáneos rompen parcialmente la sensación de desplazamiento físico. | Alta; avanzar continuamente a `3 m/s`, subir escalones (`Step Offset = 0.3`) y bajar rampas con gravedad ofrece una sensación mucho más natural. |
+| **Problemas encontrados** | Alcance insuficiente del arco en plataformas elevadas o distantes hasta ajustar `Velocity = 30`. | Activación accidental de *Smooth Motion* en `Right Controller` que bloqueaba el `Snap Turn` (resuelto al desactivarlo en esa mano) y reducción de visión periférica al usar la viñeta. |
+
+### Decisión para el proyecto FPS en VR
+Para el proyecto principal se utilizará el **movimiento continuo** configurado a **`3 m/s`**
+(con *Enable Strafe* y *Use Gravity* activos, y giro por pasos de `45°` con `Debounce Time = 0.5 s`) como modo principal de locomoción, ya que mantiene el ritmo dinámico, el desplazamiento lateral y la inmersión necesarios para un juego de disparos en primera persona sin provocar mareo. En cuanto al **`TunnelingVignette`**, aunque la experiencia personal resulta más cómoda sin él para conservar la visión periférica completa, se dejará implementado y activable como opción de confort/accesibilidad para jugadores que sí requieran reducir el flujo óptico; asimismo, el **teletransporte** puede conservarse únicamente como modo alternativo opcional o de accesibilidad, sin reemplazar el movimiento continuo como mecánica base.
+
+---
+
+## TALLER INTERACCION
+## Actividad B1: Interacción en VR — Tomar objetos (`Taller_Interaccion`)
+
+### 1. Configuración de los 3 objetos tomables y `Attach Transform`
+
+Se preparó la escena `Taller_Interaccion` partiendo de la configuración funcional de `XR Origin (XR Rig)`, locomoción y `XR Interaction Manager`, incorporando una mesa a la altura de la cintura con tres objetos propios configurados con `Rigidbody`, `Collider` y `XR Grab Interactable`:
+
+1. **`[Objeto 1 — Almohada]` (Objeto para lanzar):**
+   * **Movement Type:** `Velocity Tracking`
+   * **Propiedad de lanzamiento:** En la versión del *XR Interaction Toolkit* utilizada aparece `Force Gravity On Detach` (activado) junto con el cálculo de lanzamiento al soltar (`Throw`).
+   * **Comportamiento observado:** Al iniciar `Play Mode`, el objeto presenta una leve inestabilidad/flotación sutil sobre la superficie de la mesa (debido a la sensibilidad física del contacto inicial de colliders), lo que provoca un desplazamiento lento hasta caer. Al lanzarlo, conserva gran inercia física y sale proyectado a muy alta velocidad y distancia. Al estrellarlo contra la mesa o el suelo, genera un rebote físico muy pronunciado que lo proyecta alto y lejos del área de prueba según la fuerza del impacto.
+
+2. **`[Objeto 2 — Lampara]` (Objeto con forma definida):**
+   * **Movement Type:** `Kinematic`
+   * **Propiedad de lanzamiento:** Desactivada (`☐`).
+   * **Attach Transform:** Hijo vacío `Agarre` orientado con eje **Z** hacia el frente y eje **Y** hacia arriba, probado y ajustado en ambas manos.
+   * **Comportamiento observado:** Al iniciar `Play Mode`, muestra un leve movimiento rotacional sobre la mesa hasta caer. Al sujetarlo sigue la mano con suavidad. Al lanzarlo o hacerlo colisionar contra la mesa y el suelo, sale girando en círculos sobre su propio eje, rebota levemente y mantiene un desplazamiento continuo sobre el piso dependiendo de la fuerza aplicada.
+
+3. **`[Objeto 3 — Pistola]` (Arma del proyecto FPS):**
+   * **Movement Type:** `Instantaneous`
+   * **Propiedad de lanzamiento:** Desactivada (`☐`) conforme a la guía (ignorando indicaciones contradictorias para mantener el control del arma).
+   * **Attach Transform:** Hijo vacío `Empuñadura` colocado en el mango del arma con eje **Z** apuntando hacia el cañón y eje **Y** hacia arriba, verificado en ambas manos para un agarre natural.
+   * **Comportamiento observado:** Se mantiene completamente estático sobre la mesa al iniciar `Play Mode`. Al tomarlo sigue la mano de inmediato y sin retraso. Al soltarlo cae con sensación realista de masa/peso sin salir disparado y, al impactar contra la mesa, se detiene simulando un choque sólido con su propia masa.
+
+---
+
+### 2. Comparación: Toma de cerca (`Direct` / *Near*) vs. a distancia (`Ray` / *Far* y `Force Grab`)
+
+* **Observación sobre `Force Grab` en el toolkit:** En la configuración de controladores con `XR Interaction Group` y `Near-Far Interactor` de la versión utilizada de *XR Interaction Toolkit* (3.x) no se localizó una casilla explícita con el nombre `Force Grab` para desactivar o alternar de forma independiente. Al apuntar desde lejos con el rayo y presionar *Grip*, los objetos viajan automáticamente hasta la mano; incluso al probar desactivando `Near-Far Interactor` y activando `Poke Interactor`, los objetos a distancia continuaron llegando hacia la mano. Esto se documenta como comportamiento propio de la versión/configuración del *Near-Far Interactor* y del *XR Interaction Group* en esta escena.
+* **Toma de cerca (*Near* / `Direct Interactor`):** Permite tomar los objetos al acercar la mano directamente hasta el *collider*, dando mayor control espacial y sensación táctil.
+* **Toma a distancia (*Far* / `Ray Interactor`):** Permite alcanzar y atraer los objetos desde lejos apuntando con el rayo y presionando *Grip*.
+
+#### Decisión para el arma en el proyecto FPS en VR
+Para el proyecto principal se priorizará la **toma de cerca (*Near / Direct Interactor*)** para recoger el arma de su soporte o entorno cercano, ya que exige acercar la mano físicamente a la empuñadura y refuerza la inmersión en un FPS. Como apoyo de comodidad, puede mantenerse el agarre a distancia que atrae el objeto hacia la mano únicamente si el arma cae fuera del alcance directo del jugador.
+
+---
+
+### 3. Punto de recogida con `XR Socket Interactor`
+* **Configuración:** Se implementó el soporte con el componente **`XR Socket Interactor`**, un **`Sphere Collider`** configurado con **`Is Trigger`** activado, un **`Attach Transform`** alineado y el arma asignada en **`Starting Selected Interactable`**.
+* **Resultado:** Al iniciar `Play Mode`, el arma ya se encuentra colocada en el soporte. Al tomarla con *Grip* se libera sin problemas, y al acercar nuevamente el arma hacia el socket se proyecta la silueta en azul de previsualización (*hover mesh*), volviendo a encajar automáticamente en su posición al soltar el *Grip*.
+
+---
+
+### 4. Problemas encontrados (Síntoma, Causa y Solución)
+
+1. **Inestabilidad inicial y rebote excesivo en objetos `Kinematic` y `Velocity Tracking`:**
+   * **Síntoma:** Al iniciar `Play Mode`, los objetos con `Kinematic` y `Velocity Tracking` se movían o rotaban hasta caer de la mesa, y al colisionar contra la mesa o el piso salían disparados a gran distancia.
+   * **Causa:** Sensibilidad física de los *Rigidbodies* sin amortiguación suficiente y `Throw Velocity Scale` elevado en el objeto lanzable.
+   * **Solución:** Se ajustó `Linear Damping = 0.5` y `Angular Damping = 0.5` en los *Rigidbodies* de los objetos con `Kinematic` y `Velocity Tracking`, y se fijó `Throw Velocity Scale = 0.8` en el objeto con `Velocity Tracking`. Los tres objetos permanecen sobre la mesa al iniciar, las trayectorias de lanzamiento y rebote se controlan mejor y se evitan desplazamientos lejanos continuos tras el impacto.
+
+2. **Ausencia de casilla explícita `Force Grab` y diferencias de propiedades en XRI 3.x:**
+   * **Síntoma:** No aparecía la propiedad `Throw On Detach` como tal en el *XR Grab Interactable* (sino `Force Gravity On Detach`), ni una casilla llamada `Force Grab` en `XR Interaction Group` para desactivar, observándose que al tomar desde lejos los objetos seguían llegando a la mano incluso al cambiar entre `Near-Far Interactor` y `Poke Interactor`.
+   * **Causa:** Diferencias de nomenclatura y arquitectura del *Near-Far Interactor* y *XR Interaction Group* en la versión del *XR Interaction Toolkit* instalada.
+   * **Solución:** Se empleó `Force Gravity On Detach` para el objeto lanzable y se documentó el comportamiento real observado en `Play Mode` con el *Near-Far Interactor* en lugar de forzar una casilla inexistente en la interfaz.
+
+3. **Tunelización (*Collision Tunneling*) del objeto `Kinematic` al impactar el suelo a alta velocidad:**
+   * **Síntoma:** Al lanzar el objeto con `Kinematic` muy fuerte contra el suelo (o cuando sale disparado tras chocar con la mesa) manteniendo su giro rápido continuo, atravesaba el piso y desaparecía de la escena; en cambio, si tocaba el suelo con movimiento moderado o lento, permanecía encima sin atravesarlo.
+   * **Causa:** Detección de colisiones discreta (*Discrete*) por defecto en el `Rigidbody` combinada con alta velocidad lineal/angular al momento del impacto contra una superficie delgada.
+   * **Solución / Registro:** Se documentó el comportamiento físico observado; como mejora técnica para evitar el *tunneling* en objetos lanzables de alta velocidad en el proyecto final, corresponde cambiar `Collision Detection` del `Rigidbody` a `Continuous` o `Continuous Dynamic`.
+
+---
+
+### 5. Punto de recogida con `XR Socket Interactor`
+* **Configuración:** Se creó un soporte sobre la mesa con un objeto `Socket_Arma` dotado de un `Sphere Collider` (`Is Trigger` activado) y el componente `XR Socket Interactor`, asignando el arma propia en **`Starting Selected Interactable`** y un hijo `Attach_Soporte` (ejes Z al frente, Y arriba) como **`Attach Transform`**.
+* **Resultado:** `[Completar tras probar: Al iniciar Play Mode, el arma aparece colocada automáticamente en el soporte; al tomarla con Grip se desprende limpiamente y, al acercarla de nuevo al trigger del soporte, muestra la silueta de previsualización y vuelve a encajar al soltarla.]`
+
+---
+
+## TALLER INTERACCION (XR GRAB EVENTS)
+## Actividad B2 — XR Grab Events (Arma y Lámpara de Escritorio)
+
+### 1. Configuración y hallazgos en el Arma (`ArmaVR.cs` + `EventosAgarre.cs`)
+- Se corrigió la compilación en `ArmaVR.cs` unificando los interactores a `IXRInteractor` para enviar vibración háptica al disparar (`IntentarDisparar()`), manteniendo la recarga vinculada al botón primario del control derecho solo cuando el objeto está seleccionado.
+- Se configuró `EventosAgarre.cs` con resaltado de emisión en *Hover*, activación del canvas del contador de munición en `Al Tomar` y ocultamiento en `Al Soltar`.
+- **Audio y mezcla:** Se normalizó/subió el volumen del clip `takeObject.mp3` desde el archivo de origen, se ajustó la música de fondo a `0.2` (manteniendo los demás clips en `1`) y se conectó `AudioSource.PlayOneShot(takeObject)` en `Al Tomar()`.
+- **Comportamientos observados:** El audio se reproduce al tomar, no al soltar, vuelve a sonar al retomar y también se dispara cuando el arma regresa o es capturada por el `XRSocketInteractor` (al dispararse `selectEntered` del socket). El regreso automático funciona dentro de un rango cercano al socket/posición inicial y deja de regresar si el usuario se aleja más de ~1 metro. En las manos libres se percibe vibración al moverlas, pero al sostener el arma la vibración responde al disparar.
+
+### 2. Objeto interactivo con acción propia (`LinternaVR.cs` + Lámpara de escritorio)
+- Se implementó `LinternaVR.cs` conectado a `Al Activar` y `Al Desactivar` de `EventosAgarre.cs` para controlar la componente `Light` y los sonidos de encendido/apagado.
+- **Diagnóstico de iluminación en URP:** Inicialmente las luces *Spot* y *Point* no eran visibles ni en *Scene view* ni en *Play Mode* (a diferencia de una *Directional Light* con intensidad alta), y al cambiar a *Realtime* el Inspector indicaba que *Realtime* solo aplica con *Directional Light*.
+- **Solución:** Desde *Project Settings -> Quality*, se localizó el asset activo **`Performance URP Config`** (`Universal Render Pipeline Asset`) y en su sección *Lighting* se cambió **Additional Lights** de *Disabled* a **Per Pixel** (manteniendo *Per Object Limit* en `1` y *Cast Shadows* desactivado para rendimiento). Esto habilitó la visualización inmediata de la luz de la lámpara en la escena para ajustar *Intensity*, *Range* y tipo de luz (*Point*/*Spot*).
+
+## Cierre y ajustes finales de interacción y física (Actividad B2)
+
+### 1. Aislamiento del socket mediante Interaction Layer Masks (`ArmaSocket`)
+* **Contexto / Problema:** Al configurar el segundo objeto interactivo (lámpara de escritorio) con `EventosAgarre` y `XR Grab Interactable`, se detectó que la lámpara intentaba entrar en el `XRSocketInteractor` del arma, compitiendo por el espacio del socket al soltarla o acercarla. Al restringir inicialmente el arma a una capa exclusiva, las manos/rayos dejaban de poder tomarla, o bien al dejar `Everything` en el socket volvía a aceptar la lámpara.
+* **Solución:**
+  * Se creó y configuró la capa **`ArmaSocket`**.
+  * En el **Arma** (`XR Grab Interactable -> Interaction Layer Mask`) se habilitaron **`Default`** y **`ArmaSocket`** (permitiendo el agarre desde manos/rayos y la detección en el socket).
+  * En la **Lámpara** (`XR Grab Interactable -> Interaction Layer Mask`) se mantuvo únicamente **`Default`**, excluyéndola del socket.
+  * En el **Socket** (`XRSocketInteractor -> Interaction Layer Mask`) se dejó exclusivamente **`ArmaSocket`**, asegurando que solo el arma sea aceptada.
+
+### 2. Ajuste de `Recycle Delay Time` para el regreso confiable al socket
+* **Contexto / Problema:** Al soltar el arma a cierta distancia o con un ligero lanzamiento, se observaba un intento visual rápido hacia el socket sin llegar a fijarse, permaneciendo en el suelo.
+* **Solución:** Se ajustó **`Recycle Delay Time`** en el `XRSocketInteractor` a **`0.1`**, permitiendo que el socket recupere la capacidad de capturar el arma casi de inmediato tras soltarla o devolverla al área de interacción.
+
+### 3. Equilibrio físico de la lámpara con `Automatic Center of Mass`
+* **Contexto / Problema:** Al replicar en la lámpara parámetros de `Rigidbody` tomados como referencia del arma (basada en el interactable tipo pistola de confeti del *VR Template*, con *Automatic Center of Mass* desactivado y desplazamiento manual en `X = -0.05`), la lámpara tendía a inclinarse o caerse hacia atrás al iniciar *Play Mode*.
+* **Solución:** Se activó **`Automatic Center of Mass`** en el `Rigidbody` de la lámpara para que Unity calculara su centro de gravedad real a partir de su geometría y collider, logrando que inicie recta y se comporte de forma estable.
+
